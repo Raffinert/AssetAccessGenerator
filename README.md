@@ -2,6 +2,28 @@
 
 A refined version of the original [EmbeddedResourceAccessGenerator](https://github.com/ChristophHornung/EmbeddedResourceGenerator) by [ChristophHornung](https://github.com/ChristophHornung)
 
+## Recommended for new projects
+
+Use [ProjectFiles](https://github.com/SimonCropp/ProjectFiles) for strongly typed access to embedded resources and files copied to the build output. It provides one package and organizes the generated API by directory. Check its SDK and C# requirements before migrating.
+
+### Migrate to ProjectFiles
+
+1. Remove the `Raffinert.EmbeddedResourceAccessGenerator`, `Raffinert.ContentItemAccessGenerator`, and `Raffinert.NoneItemAccessGenerator` references your project uses, then run `dotnet add package ProjectFiles`.
+2. Keep your `EmbeddedResource` items and the `CopyToOutputDirectory` settings on your `Content` and `None` items. Rebuild to generate the `ProjectFiles` API.
+3. Replace enum members with the corresponding properties under `ProjectFiles`. This example uses the assets from the quick start below.
+
+   ```csharp
+   using ProjectFilesGenerator;
+
+   string text = await ProjectFiles.Assets.Messages.welcome_txt.ReadAllTextAsync();
+   string path = ProjectFiles.Assets.settings_json.Path;
+   string json = await ProjectFiles.Assets.settings_json.ReadAllTextAsync();
+   ```
+
+Replace `GetStream()` with `OpenRead()`. Copied file paths are relative to the output directory. Resolve them against `AppContext.BaseDirectory` if your app runs with a different working directory.
+
+Migrate `GetMatches` and `[FromPattern]` call sites separately. Use an explicit list of generated properties for embedded fixtures, or enumerate copied files in the output directory. In xUnit, expose the resulting cases through `[MemberData]`.
+
 ## Quick start
 
 Choose the generator that matches how your project includes the file:
