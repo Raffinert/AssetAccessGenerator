@@ -15,9 +15,9 @@ Use [ProjectFiles](https://github.com/SimonCropp/ProjectFiles) for strongly type
    ```csharp
    using ProjectFilesGenerator;
 
-   string text = ProjectFiles.Assets.Messages.welcome_txt.ReadAllText();
+   string text = await ProjectFiles.Assets.Messages.welcome_txt.ReadAllTextAsync();
    string path = ProjectFiles.Assets.settings_json.Path;
-   string json = ProjectFiles.Assets.settings_json.ReadAllText();
+   string json = await ProjectFiles.Assets.settings_json.ReadAllTextAsync();
    ```
 
 Replace `GetStream()` with `OpenRead()`. Copied file paths are relative to the output directory. Resolve them against `AppContext.BaseDirectory` if your app runs with a different working directory.
